@@ -48,15 +48,16 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Ensure required Android SDK packages are installed
         shell: bash
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses > /dev/null || true
-          if ! sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"; then
+          if ! sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0"; then
             echo "platforms;android-37.0 unavailable, trying platforms;android-37..."
-            sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+            sdkmanager --install "platforms;android-37" "build-tools;37.0.0"
           fi
 
       - name: Validate Gradle wrapper
