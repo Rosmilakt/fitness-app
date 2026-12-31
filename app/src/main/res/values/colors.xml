@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="campus_bg">#FFF6F7F2</color>
+    <color name="campus_deep_green">#FF143322</color>
+    <color name="campus_lime">#FFB8E942</color>
+    <color name="campus_icon_bg">#FF103820</color>
+</resources>
